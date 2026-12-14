@@ -135,7 +135,15 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       onClick={() => { if (pointer.current !== "mouse") setOpen((v) => !v); }}
-      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setOpen((value) => !value);
+        }
+      }}
+      role="button"
+      aria-expanded={open}
     >
       <div className="lp-product-face">
         <div className="lp-product-top">

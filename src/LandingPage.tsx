@@ -10,6 +10,7 @@ import { Story } from "./landing/Story";
 import { Views } from "./landing/Views";
 import { Stack } from "./landing/Stack";
 import { Repository } from "./landing/Repository";
+import { NarrativeInterlude } from "./landing/NarrativeInterlude";
 import { Team } from "./landing/Team";
 import { useSampleModel, useSampleMoment } from "./landing/sample";
 import { EASE_OUT, STAGGER, reveal } from "./motion";
@@ -103,6 +104,7 @@ function LandingPage({ match }: LandingPageProps) {
       <main id="lp-main">
         <Hero match={match} introTo={sample.time} />
         <Story match={match} sample={sample} model={model} />
+        <NarrativeInterlude />
         <Views match={match} sample={sample} model={model} />
         <Stack />
         <Repository />

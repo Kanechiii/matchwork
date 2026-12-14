@@ -150,6 +150,29 @@
 .lp-close { max-width: 1192px; margin: 0 auto 80px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; background: var(--accent-soft); border-radius: var(--radius-l); }
 .lp-close p { margin: 10px 0 0; color: var(--text-2); }
 
+/* Interlude: the bridge from replay evidence to audience-specific insight */
+.lp-cinema { max-width: 1240px; margin: 0 auto; padding: 104px 24px; border-top: 1px solid var(--border); }
+.lp-cinema-stage { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface); }
+.lp-cinema-grid { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), var(--border) calc(25% - 1px), var(--border) 25%); opacity: .5; }
+.lp-cinema-orbit { position: absolute; width: 260px; height: 260px; left: 50%; top: 48%; margin-left: -130px; margin-top: -130px; border: 1px solid var(--border-strong); border-radius: 50%; }
+.lp-cinema-orbit span { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.lp-cinema-orbit span:nth-child(1) { left: 25%; top: 8%; }
+.lp-cinema-orbit span:nth-child(2) { right: 2%; top: 54%; background: var(--away); }
+.lp-cinema-orbit span:nth-child(3) { left: 18%; bottom: 4%; background: var(--home); }
+.lp-cinema-meta { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-3); }
+.lp-cinema-meta span:last-child { display: inline-flex; align-items: center; gap: 6px; }
+.lp-cinema-meta svg { width: 14px; height: 14px; }
+.lp-cinema-words { position: relative; z-index: 1; width: min(720px, calc(100% - 44px)); margin: auto; text-align: center; }
+.lp-cinema-overline { margin: 0 0 12px; color: var(--accent-text); font-size: 14px; font-weight: 700; }
+.lp-cinema-words h2 { max-width: none; margin: 0 auto; font-family: var(--font-display); font-size: clamp(38px, 5.6vw, 72px); line-height: 1; letter-spacing: -.04em; }
+.lp-cinema-words h2 span { display: block; }
+.lp-cinema-accent { color: var(--accent-text); }
+.lp-cinema-description { max-width: 34rem; margin: 20px auto 0; color: var(--text-2); font-size: 16px; }
+.lp-cinema-sequence { position: relative; display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 14px; margin: 0 22px 20px; font-size: 13px; color: var(--text-2); }
+.lp-cinema-sequence strong { color: var(--text-3); margin-right: 6px; }
+.lp-cinema-sequence-line { height: 1px; background: var(--border-strong); }
+.lp-cinema-sequence svg { width: 14px; height: 14px; margin-left: 4px; vertical-align: middle; color: var(--accent-text); }
+
 /* Footer */
 .lp-footer { max-width: 1240px; margin: 0 auto; padding: 32px 24px 40px; border-top: 1px solid var(--border); display: grid; gap: 20px; }
 .lp-notice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
@@ -164,6 +187,7 @@
 @media (max-width: 1080px) {
   .lp-nav { display: none; }
   .lp-menu-toggle { display: inline-grid; }
+  .lp-menu-toggle { width: 44px; height: 44px; }
   .lp-header-inner { justify-content: space-between; }
   .lp-mobile-nav { display: grid; max-height: 0; padding: 0 24px; border-top: 1px solid transparent; overflow: hidden; transition: max-height .25s ease, padding .25s ease, border-color .25s ease; }
   .lp-mobile-nav.is-open { max-height: 420px; padding: 8px 24px 12px; border-color: var(--border); }
@@ -174,6 +198,7 @@
   .lp-section-head, .lp-story-intro, .lp-views-grid { grid-template-columns: 1fr; gap: 16px; }
   .lp-views-grid { gap: 40px; }
   .lp-close { margin: 0 24px 64px; }
+  .lp-cinema { padding: 72px 24px; }
 }
 
 /* Small screens: the stage pins to the top and chapter cards scroll over it. */
@@ -201,7 +226,7 @@
   .lp-header-inner { padding: 0 16px; gap: 12px; }
   .lp-mobile-nav { padding-left: 16px; padding-right: 16px; }
   .lp-mobile-nav.is-open { padding-left: 16px; padding-right: 16px; }
-  .lp-header-cta { height: 36px; padding: 0 12px; font-size: 13px; }
+  .lp-header-cta { height: 44px; padding: 0 12px; font-size: 13px; }
   .lp-hero { padding: 40px 16px 64px; }
   .lp-lede { font-size: 16px; }
   .lp-actions .btn { flex: 1 1 100%; }
@@ -223,6 +248,16 @@
   .lp-close { flex-direction: column; align-items: flex-start; margin: 0 16px 48px; padding: 28px 24px; }
   .lp-close .btn { width: 100%; }
   .lp-footer { padding: 24px 16px 32px; }
+  .lp-cinema { padding: 64px 16px; }
+  .lp-cinema-stage { min-height: 460px; }
+  .lp-cinema-grid { background: repeating-linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), var(--border) calc(50% - 1px), var(--border) 50%); }
+  .lp-cinema-orbit { width: 190px; height: 190px; top: 50%; margin-left: -95px; margin-top: -95px; }
+  .lp-cinema-meta { padding: 14px 16px; }
+  .lp-cinema-meta span:last-child { display: none; }
+  .lp-cinema-words { width: calc(100% - 32px); }
+  .lp-cinema-words h2 { font-size: clamp(34px, 11vw, 48px); }
+  .lp-cinema-description { font-size: 15px; }
+  .lp-cinema-sequence { margin: 0 16px 16px; gap: 8px; font-size: 12px; }
 }
 
 /* Activity strip (landing/ActivityStrip.tsx) */
